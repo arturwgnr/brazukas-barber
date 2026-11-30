@@ -1,0 +1,10 @@
+.logo { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.logo__img { height: 100%; width: auto; animation: logo-swap var(--dur) var(--ease); }
+@keyframes logo-swap { from { opacity: 0; } to { opacity: 1; } }
+
+.logo--badge {
+  padding: 6px 8px;
+  background: var(--ink);
+  border-radius: 12px;
+  border: 1px solid var(--line-light);
+}

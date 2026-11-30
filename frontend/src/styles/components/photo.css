@@ -1,0 +1,55 @@
+.photo {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--paper-2);
+}
+/* A real photo always fills its frame: no light edges, even mid-reveal or on hover */
+.photo--img { background: transparent; }
+.photo--img.photo--dark,
+.section--dark .photo--img,
+.hero .photo--img { background: var(--ink); }
+.photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--focus, 50% 50%);
+  transform-origin: var(--focus, 50% 50%); /* per-photo zoom is anchored at the focus point */
+  transform: scale(var(--scale, 1));
+  transition: transform 600ms var(--ease);
+}
+.photo:hover img { transform: scale(calc(var(--scale, 1) * 1.03)); }
+
+.photo--placeholder {
+  display: grid;
+  place-items: center;
+  background:
+    repeating-linear-gradient(-45deg, transparent 0 22px, rgba(20, 20, 20, 0.035) 22px 23px),
+    var(--paper-2);
+  border: 1px solid var(--line);
+}
+.photo--dark.photo--placeholder {
+  background:
+    repeating-linear-gradient(-45deg, transparent 0 22px, rgba(244, 239, 230, 0.04) 22px 23px),
+    var(--ink-3);
+  border-color: var(--line-light);
+}
+.photo__placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-5);
+  text-align: center;
+}
+.photo--light .photo__badge { padding: 6px 8px; background: var(--ink); border-radius: 10px; }
+.photo__hint {
+  font-size: var(--fs-label);
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.photo--dark .photo__hint { color: var(--muted-light); }

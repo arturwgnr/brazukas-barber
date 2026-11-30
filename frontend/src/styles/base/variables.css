@@ -1,0 +1,77 @@
+/* Design tokens: Brazuka's Barbershop ("Warm modern heritage") */
+:root {
+  /* Colour */
+  --paper: #F4EFE6;
+  --paper-2: #EAE3D6;
+  --paper-3: #DFD6C6;
+  --ink: #141414;
+  --ink-2: #2A2724;
+  --ink-3: #1C1B1A;
+  --muted: #6E675E;
+  --muted-light: #A9A196;
+  --ivory: #F4EFE6;
+  --line: rgba(20, 20, 20, 0.12);
+  --line-strong: rgba(20, 20, 20, 0.22);
+  --line-light: rgba(244, 239, 230, 0.14);
+
+  /* Accents (EN theme; PT overrides in themes.css) */
+  --accent-1: #B4232F;
+  --accent-2: #1E3E9E;
+  --accent-text: #B4232F;      /* accent safe for text on paper */
+  --accent-text-dark: #E05A63; /* accent safe for text on ink */
+
+  /* Brazil flag colours: fixed, NOT themed (hero accent word in both languages) */
+  --br-green: #0E8A43;
+  --br-yellow: #F2C230;
+
+  /* Type */
+  --font-display: 'Gloock', 'Georgia', serif;
+  --font-serif-text: 'DM Serif Text', Georgia, serif;
+  --font-body: 'General Sans', 'Figtree', 'Helvetica Neue', sans-serif;
+
+  --fs-hero: clamp(3rem, 8vw, 7rem);
+  --fs-h2: clamp(2.5rem, 5vw, 4.5rem);
+  --fs-h3: clamp(1.5rem, 2.2vw, 1.875rem);
+  --fs-lead: clamp(1.125rem, 1.4vw, 1.3rem);
+  --fs-body: 1.0625rem;   /* 17px */
+  --fs-small: 0.9375rem;  /* 15px */
+  --fs-label: 0.8125rem;  /* 13px */
+
+  /* Spacing */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-9: 6rem;
+  --section-y: clamp(5rem, 10vw, 9rem);
+  --gutter: clamp(1.25rem, 4vw, 3rem);
+  --container: 1280px;
+
+  /* Shape */
+  --radius-sm: 8px;
+  --radius: 16px;
+  --radius-lg: 24px;
+  --radius-pill: 999px;
+
+  /* Shadow */
+  --shadow-soft: 0 1px 2px rgba(20, 20, 20, 0.04), 0 12px 32px -12px rgba(20, 20, 20, 0.18);
+  --shadow-lift: 0 2px 4px rgba(20, 20, 20, 0.06), 0 24px 48px -16px rgba(20, 20, 20, 0.28);
+
+  /* Motion */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 200ms;
+  --dur: 400ms;
+  --dur-reveal: 600ms;
+  --dur-hover: 500ms;
+
+  /* Layout */
+  --header-h: 76px;
+  --mobile-bar-h: 72px;
+
+  /* Breakpoints (reference only; CSS media queries can't read variables)
+     --bp-sm: 640px  --bp-md: 900px  --bp-lg: 1200px */
+}

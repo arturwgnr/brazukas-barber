@@ -1,0 +1,115 @@
+.team { background: var(--paper-2); overflow: hidden; } /* never lets the carousel widen the page */
+.team__header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.7fr);
+  grid-template-areas: 'eyebrow eyebrow' 'title intro';
+  gap: 0 var(--space-8);
+  align-items: end;
+  margin-bottom: var(--space-8);
+}
+.team__header .eyebrow { grid-area: eyebrow; }
+.team__title { grid-area: title; max-width: 12ch; }
+.team__intro { grid-area: intro; color: var(--muted); }
+
+.team__row {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--space-5);
+  max-width: calc(var(--container) + var(--gutter) * 2);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+/* Cards line up perfectly: same photo ratio, fixed-height name/role rows,
+   3-line specialties, and "Book with" pinned to the bottom. */
+.team__row { align-items: stretch; }
+.barber {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+  transition: translate 600ms var(--ease);
+}
+.barber:hover { translate: 0 -6px; }
+.barber__photo { aspect-ratio: 3 / 4; flex-shrink: 0; }
+.barber__body { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+.barber__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-3);
+  height: 1.75rem;
+}
+.barber__name {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: clamp(1.2rem, 1.5vw, 1.5rem);
+  line-height: 1.15;
+}
+.barber__meta { flex-shrink: 0; font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
+.barber__role {
+  margin-top: var(--space-1);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: 0.875rem;
+  line-height: 1.4;
+  font-weight: 500;
+  color: var(--accent-text);
+}
+.barber__spec {
+  margin-top: var(--space-2);
+  min-height: calc(3 * 1.45em);
+  font-size: 0.875rem;
+  line-height: 1.45;
+  color: var(--muted);
+}
+.barber__book { display: inline-block; align-self: flex-start; margin-top: auto; padding-top: var(--space-3); font-size: var(--fs-small); }
+
+@media (max-width: 899px) {
+  .team__header { grid-template-columns: 1fr; grid-template-areas: 'eyebrow' 'title' 'intro'; gap: var(--space-4); }
+
+  /* Contained carousel */
+  .team__row {
+    position: relative;
+    display: flex;
+    gap: var(--space-4);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--gutter);
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .team__row::-webkit-scrollbar { display: none; }
+  .barber { flex: 0 0 80%; scroll-snap-align: start; }
+  .barber:hover { translate: none; }
+  .team__dots { display: flex; justify-content: center; gap: 6px; margin-top: var(--space-5); }
+  .team__dot {
+    width: 28px;
+    height: 24px;
+    position: relative;
+  }
+  .team__dot::before {
+    content: '';
+    position: absolute;
+    left: 4px;
+    right: 4px;
+    top: 50%;
+    height: 3px;
+    margin-top: -1.5px;
+    border-radius: 3px;
+    background: var(--line-strong);
+    transition: background-color var(--dur) var(--ease);
+  }
+  .team__dot.is-active::before { background: linear-gradient(90deg, var(--accent-1), var(--accent-2)); }
+}
+
+/* 900-1199px: five narrow columns. Name and meta stack, role may take 2 lines,
+   with fixed heights so every card still lines up. */
+@media (min-width: 900px) and (max-width: 1199px) {
+  .barber__head { flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 4px; height: 3rem; }
+  .barber__name { max-width: 100%; }
+  .barber__role { white-space: normal; min-height: calc(2 * 1.4em); }
+}

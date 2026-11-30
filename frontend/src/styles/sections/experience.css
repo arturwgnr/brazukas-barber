@@ -1,0 +1,97 @@
+.experience { overflow: hidden; }
+.experience__waves { color: var(--paper); }
+.experience__grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(3rem, 7vw, 7rem);
+  align-items: center;
+}
+.experience__text .section-title { margin-bottom: var(--space-6); }
+.experience__text p + p { margin-top: var(--space-4); }
+
+.experience__stats {
+  display: flex;
+  gap: clamp(2rem, 5vw, 4rem);
+  margin-block: var(--space-7);
+  padding-block: var(--space-5);
+  border-block: 1px solid var(--line-light);
+}
+.experience__stats dt { font-family: var(--font-display); font-size: clamp(2.5rem, 4vw, 3.5rem); line-height: 1; color: var(--paper); }
+.experience__stats dd { margin: var(--space-2) 0 0; font-size: var(--fs-small); color: rgba(244, 239, 230, 0.62); }
+
+.experience__amenities-title {
+  font-family: var(--font-body);
+  font-size: var(--fs-label);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(244, 239, 230, 0.55);
+  margin-bottom: var(--space-4);
+}
+.amenities { display: flex; flex-wrap: wrap; gap: var(--space-3) var(--space-6); }
+.amenities__item { display: inline-flex; align-items: center; gap: 10px; font-size: var(--fs-small); color: var(--paper); }
+.amenities__item .icon { color: var(--accent-text-dark); }
+
+/* Overlapping photos */
+.experience__media { position: relative; padding-bottom: 12%; }
+.experience__main {
+  position: relative;
+  width: 82%;
+  margin-left: auto;
+  margin-bottom: var(--space-6); /* room for the quote overlapping the bottom edge */
+}
+.experience__photo--main { aspect-ratio: 4 / 5; width: 100%; }
+.experience__photo--small {
+  position: absolute !important;
+  left: 0;
+  bottom: 0;
+  width: 46%;
+  aspect-ratio: 1;
+  box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.7);
+  outline: 6px solid var(--ink);
+  outline-offset: -1px; /* overlaps the antialiased edge so no gap shows */
+}
+/* Slightly darker so it sits in the dark section and doesn't compete with the main photo */
+.experience__photo--small::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(20, 20, 20, 0.15), rgba(20, 20, 20, 0.35));
+  pointer-events: none;
+}
+.experience__quote {
+  position: absolute;
+  z-index: 2;
+  right: -16px;
+  bottom: -24px;
+  max-width: 260px;
+  padding: var(--space-5);
+  border-radius: var(--radius);
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: var(--shadow-lift);
+}
+.experience__quote p { font-family: var(--font-display); font-size: 1.3rem; line-height: 1.25; color: var(--ink); }
+.experience__quote cite {
+  display: block;
+  margin-top: var(--space-3);
+  font-style: normal;
+  font-size: var(--fs-label);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-text);
+}
+
+@media (max-width: 899px) {
+  .experience__grid { grid-template-columns: 1fr; }
+  /* The quote stays overlapping the photo's bottom-right corner on mobile too */
+  .experience__media { padding-bottom: 0; }
+  .experience__main { width: 100%; margin-bottom: var(--space-7); }
+  .experience__photo--main { aspect-ratio: 4 / 3; }
+  .experience__quote { right: 12px; bottom: -20px; max-width: 70%; padding: var(--space-4); }
+  .experience__quote p { font-size: 1.1rem; }
+  .experience__quote cite { margin-top: var(--space-2); }
+  .experience__photo--small { display: none; }
+}

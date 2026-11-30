@@ -1,0 +1,144 @@
+.hero {
+  position: relative;
+  padding-top: calc(var(--header-h) + clamp(2.5rem, 6vw, 5rem));
+  padding-bottom: clamp(6rem, 10vw, 9rem);
+  background:
+    radial-gradient(80% 60% at 85% 20%, rgba(244, 239, 230, 0.06), transparent 70%),
+    var(--ink);
+  color: var(--paper);
+  overflow: hidden;
+}
+/* The hero height must never depend on the language (EN/PT).
+   Every text block either stays on one line or reserves a fixed number of lines. */
+.hero__content { min-width: 0; }
+.hero__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(320px, 0.75fr);
+  gap: clamp(2.5rem, 6vw, 6rem);
+  align-items: center;
+}
+
+.hero__eyebrow { margin-bottom: var(--space-6); max-width: 100%; white-space: nowrap; }
+.hero__title {
+  /* Sized so the longest line in either language ("Alma brasileira.") fits on one line */
+  font-size: clamp(2.25rem, 10.4vw, 4rem);
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+  margin-bottom: var(--space-6);
+  text-wrap: nowrap;
+}
+.hero__title > span { display: block; white-space: nowrap; }
+/* Gradient on the accent word: Brazil green to yellow in BOTH languages,
+   so only the text changes on a language switch, never the colour. */
+.hero__accent {
+  display: inline-block;
+  padding: 0 0.08em 0.06em 0; /* keeps the italic tip and descenders from being clipped */
+  font-style: italic;
+  background: linear-gradient(100deg, var(--br-green) 10%, var(--br-yellow) 90%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+.hero__sub {
+  font-size: var(--fs-lead);
+  color: rgba(244, 239, 230, 0.78);
+  max-width: 34rem;
+  line-height: 1.55;
+  min-height: calc(var(--hero-sub-lines, 4) * 1.55em);
+  margin-bottom: var(--space-7);
+}
+.hero__ctas { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-bottom: var(--space-8); }
+.hero__ctas .btn { min-width: 12.5rem; }
+
+.hero__badges {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, max-content));
+  gap: var(--space-5) clamp(1.25rem, 4vw, 3rem);
+  padding-top: var(--space-6);
+  border-top: 1px solid var(--line-light);
+}
+.hero__badges li { display: flex; flex-direction: column; gap: 2px; }
+.hero__badges strong { font-family: var(--font-display); font-weight: 400; font-size: 1.6rem; }
+.hero__badges span {
+  font-size: var(--fs-label);
+  line-height: 1.35;
+  min-height: calc(2 * 1.35em);
+  color: rgba(244, 239, 230, 0.6);
+}
+
+/* Shop card */
+.hero-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  padding: var(--space-5);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(180deg, #1D1C1B, #161515);
+  border: 1px solid var(--line-light);
+  box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.7);
+}
+.hero-card__top { display: flex; justify-content: space-between; align-items: center; }
+.hero-card__label {
+  font-size: var(--fs-label);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(244, 239, 230, 0.6);
+}
+.hero-card__live {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background: rgba(244, 239, 230, 0.08);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.hero-card__live-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent-1); }
+.hero-card__photo { aspect-ratio: 4 / 3.4; }
+.hero-card__body { display: flex; align-items: center; gap: var(--space-4); }
+.hero-card__logo { height: 64px; }
+.hero-card__title { font-family: var(--font-display); font-size: 1.5rem; line-height: 1.15; color: var(--paper); }
+.hero-card__address { font-size: var(--fs-small); color: rgba(244, 239, 230, 0.6); }
+.hero-card__footer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--line-light);
+}
+.hero-card__footer .status { color: var(--paper); }
+.hero-card__note {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--fs-label);
+  color: rgba(244, 239, 230, 0.6);
+}
+.hero-card__footer .status,
+.hero-card__note { white-space: nowrap; }
+
+@media (min-width: 768px) {
+  .hero__title { font-size: clamp(3rem, 7vw, 6.25rem); }
+  .hero__badges span { min-height: 0; white-space: nowrap; }
+  .hero__sub { --hero-sub-lines: 3; }
+}
+@media (min-width: 900px) {
+  .hero {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: min(100svh, 920px);
+  }
+  .hero > .container { width: 100%; }
+}
+
+@media (max-width: 899px) {
+  .hero__grid { grid-template-columns: 1fr; }
+  .hero-card { max-width: 480px; }
+  .hero__ctas .btn { flex: 1 1 auto; }
+}

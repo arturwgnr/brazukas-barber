@@ -1,0 +1,60 @@
+/* Restrained motion: everything reveals ONCE, nothing loops except the marquee. */
+
+/* Page-load stagger in the hero */
+.load-in {
+  opacity: 0;
+  transform: translateY(16px);
+  animation: load-in 700ms var(--ease) forwards;
+  animation-delay: calc(var(--d, 0) * 90ms + 100ms);
+}
+.hero__title .load-in { display: block; }
+@keyframes load-in { to { opacity: 1; transform: none; } }
+
+/* Text and blocks: fade + 16px rise */
+[data-reveal]:not([data-reveal='mask']) {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 500ms var(--ease), transform 500ms var(--ease);
+  transition-delay: calc(var(--i, 0) * 80ms);
+}
+[data-reveal]:not([data-reveal='mask'])[data-visible] { opacity: 1; transform: none; }
+
+/* Cards that reveal AND react to hover.
+   The reveal owns opacity + transform; hover/highlight owns translate, box-shadow
+   and colours. Same specificity as the reveal rule but declared after it, so it wins.
+   The stagger delay only applies to the reveal properties, never to hover. */
+[data-reveal].inside-card,
+[data-reveal].combo,
+[data-reveal].barber {
+  transition:
+    opacity 500ms var(--ease),
+    transform 500ms var(--ease),
+    translate 600ms var(--ease),
+    box-shadow 600ms var(--ease),
+    background-color 700ms var(--ease),
+    color 700ms var(--ease);
+  transition-delay:
+    calc(var(--i, 0) * 80ms),
+    calc(var(--i, 0) * 80ms),
+    0ms, 0ms, 0ms, 0ms;
+}
+
+/* Images: soft clip-path mask from the bottom.
+   The mask sits on the child so the observed element itself is never clipped
+   (a fully clipped target never reports as intersecting). */
+[data-reveal='mask'] > * {
+  clip-path: inset(100% 0 0 0);
+  transition: clip-path var(--dur-reveal) var(--ease);
+}
+[data-reveal='mask'][data-visible] > * { clip-path: inset(0 0 0 0); }
+
+@media (prefers-reduced-motion: reduce) {
+  .load-in, [data-reveal] {
+    animation: none !important;
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+  }
+  [data-reveal='mask'] > * { clip-path: none !important; transition: none !important; }
+}

@@ -1,0 +1,249 @@
+.gallery__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: var(--space-5);
+  margin-bottom: var(--space-7);
+}
+.gallery__follow { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); }
+
+.gallery__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-rows: clamp(160px, 18vw, 260px);
+  grid-auto-flow: dense;
+  gap: var(--space-4);
+}
+.gallery__item:nth-child(5n + 1) { grid-column: span 2; grid-row: span 2; }
+.gallery__item .photo, .gallery__btn { width: 100%; height: 100%; }
+.gallery__btn { display: block; border-radius: var(--radius); }
+
+@media (max-width: 899px) {
+  .gallery__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 42vw; }
+  .gallery__item:nth-child(5n + 1) { grid-column: span 2; grid-row: span 1; }
+}
+
+/* Showcase: one featured photo + thumbnails */
+.showcase {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: var(--space-4);
+}
+.showcase__stage {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 5 / 4;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--ink);
+  cursor: zoom-in;
+}
+.showcase__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--focus, 50% 50%);
+  transform-origin: var(--focus, 50% 50%);
+  opacity: 0;
+  transform: scale(calc(var(--scale, 1) * 1.04));
+  /* the outgoing photo fades first, then snaps back to the start scale out of sight */
+  transition: opacity 800ms var(--ease), transform 0s linear 800ms;
+}
+.showcase__img.is-active {
+  opacity: 1;
+  transform: scale(var(--scale, 1));
+  transition: opacity 800ms var(--ease), transform 1600ms var(--ease);
+}
+.showcase__count {
+  position: absolute;
+  left: var(--space-4);
+  bottom: var(--space-4);
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background: rgba(20, 20, 20, 0.6);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: var(--paper);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+.showcase__thumbs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
+  gap: var(--space-4);
+}
+.showcase__thumbs li { min-height: 0; }
+/* The queue shifts by one each turn; the newcomer at the end fades in */
+.showcase__thumb-item { animation: thumb-in 600ms var(--ease) both; }
+@keyframes thumb-in { from { opacity: 0; transform: translateY(8px); } }
+.showcase__thumb {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: var(--radius-sm);
+  background: var(--ink);
+  opacity: 0.72;
+  transition: opacity var(--dur) var(--ease);
+}
+.showcase__thumb img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--focus, 50% 50%);
+  transform: scale(var(--scale, 1));
+  transition: transform 600ms var(--ease);
+}
+.showcase__thumb:hover { opacity: 1; }
+.showcase__thumb:hover img { transform: scale(calc(var(--scale, 1) * 1.03)); }
+/* Active thumb: accent border, drawn inside so the layout never shifts */
+.showcase__thumb::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 3px;
+  background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity var(--dur) var(--ease);
+  pointer-events: none;
+}
+/* The next photo in line gets the accent border */
+.showcase__thumb.is-next { opacity: 1; }
+.showcase__thumb.is-next::after { opacity: 1; }
+
+/* Thin progress bar: its animation is the rotation timer (see Gallery.jsx) */
+.showcase__progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1;
+  height: 3px;
+  background: rgba(244, 239, 230, 0.25);
+  overflow: hidden;
+}
+.showcase__progress-fill {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, var(--accent-1), var(--accent-2));
+  transform-origin: left;
+  transform: scaleX(0);
+  animation: showcase-progress var(--rotate-ms, 5000ms) linear forwards;
+}
+.showcase.is-paused .showcase__progress-fill { animation-play-state: paused; }
+@keyframes showcase-progress { to { transform: scaleX(1); } }
+
+@media (max-width: 899px) {
+  .showcase { grid-template-columns: 1fr; gap: var(--space-3); }
+  .showcase__stage { aspect-ratio: 4 / 5; }
+  .showcase__thumbs {
+    display: flex;
+    gap: var(--space-3);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+  }
+  .showcase__thumbs::-webkit-scrollbar { display: none; }
+  .showcase__thumbs li { flex: 0 0 26%; aspect-ratio: 1; scroll-snap-align: start; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .showcase__img, .showcase__img.is-active { transition: none; transform: scale(var(--scale, 1)); }
+  .showcase__thumb-item { animation: none; }
+}
+
+.gallery__more { display: flex; justify-content: center; margin-top: var(--space-6); }
+
+/* Full-screen gallery (same look as the lightbox) */
+.gallery-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 140; /* the lightbox (150) opens on top */
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: #0E0E0E; /* opaque: nothing of the page shows through */
+  color: var(--paper);
+  animation: lightbox-in var(--dur) var(--ease);
+}
+.gallery-overlay__bar {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  /* aligned with the grid below */
+  padding: var(--space-4) max(var(--gutter), calc((100% - var(--container)) / 2));
+  background: linear-gradient(180deg, #0E0E0E 60%, rgba(14, 14, 14, 0));
+}
+.gallery-overlay__title { font-size: clamp(1.5rem, 3vw, 2.25rem); }
+.gallery-overlay__title span { font-family: var(--font-body); font-size: 0.5em; color: var(--muted-light); vertical-align: middle; }
+.gallery-overlay__close {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  border: 1px solid var(--line-light);
+  color: var(--paper);
+  transition: background-color var(--dur) var(--ease);
+}
+.gallery-overlay__close:hover { background: rgba(244, 239, 230, 0.12); }
+.gallery-overlay__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+  max-width: calc(var(--container) + var(--gutter) * 2);
+  margin-inline: auto;
+  padding: 0 var(--gutter) var(--space-8);
+}
+.gallery-overlay__btn {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: var(--radius-sm);
+  background: var(--ink-3);
+  cursor: zoom-in;
+}
+.gallery-overlay__btn img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--focus, 50% 50%);
+  opacity: 0;
+  transform: translateY(12px) scale(var(--scale, 1));
+  transition: opacity 600ms var(--ease), transform 600ms var(--ease);
+  transition-delay: calc(var(--i, 0) * 60ms);
+}
+/* Subtle reveal: lazy images fade in as they load while scrolling */
+.gallery-overlay__btn img.is-loaded { opacity: 1; transform: scale(var(--scale, 1)); }
+.gallery-overlay__btn:hover img.is-loaded { transform: scale(calc(var(--scale, 1) * 1.03)); transition-delay: 0ms; }
+@media (min-width: 640px) {
+  .gallery-overlay__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-4); }
+}
+@media (min-width: 1100px) {
+  .gallery-overlay__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gallery-overlay, .gallery-overlay__btn img { animation: none; transition: none; }
+}

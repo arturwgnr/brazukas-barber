@@ -1,0 +1,38 @@
+# Dependencies
+node_modules/
+
+# Builds
+dist/
+build/
+.vercel/
+
+# Environment (keep the examples)
+.env
+.env.*
+!.env.example
+
+# Vite temp files
+*.timestamp-*.mjs
+.vite/
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/*
+!.vscode/extensions.json
+.idea/
+
+# Claude Code local settings
+.claude/settings.local.json
+
+# Local-only working files (not part of the site)
+CLAUDE.md
+EDITS.md
+reference/
+
+# NOTE: imgs/ must NOT be ignored. The site imports photos from it at build time.

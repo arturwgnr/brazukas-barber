@@ -1,0 +1,59 @@
+.btn {
+  --btn-bg: var(--ink);
+  --btn-fg: var(--paper);
+  --btn-border: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  min-height: 52px;
+  padding: 0 1.5rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--btn-border);
+  background: var(--btn-bg);
+  color: var(--btn-fg);
+  font-size: var(--fs-small);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  transition:
+    background-color var(--dur) var(--ease),
+    color var(--dur) var(--ease),
+    border-color var(--dur) var(--ease),
+    transform var(--dur-fast) var(--ease);
+}
+.btn:active { transform: scale(0.98); }
+.btn__icon { transition: transform var(--dur) var(--ease); }
+.btn:hover .btn__icon { transform: translateX(3px); }
+
+.btn--primary:hover { --btn-bg: var(--accent-1); --btn-border: var(--accent-1); }
+
+.btn--light { --btn-bg: var(--paper); --btn-fg: var(--ink); --btn-border: var(--paper); }
+.btn--light:hover { --btn-bg: #fff; --btn-border: #fff; }
+
+.btn--ghost { --btn-bg: transparent; --btn-fg: currentColor; --btn-border: currentColor; }
+.hero .btn--ghost { --btn-border: rgba(244, 239, 230, 0.35); --btn-fg: var(--paper); }
+.btn--ghost:hover { --btn-bg: rgba(244, 239, 230, 0.1); }
+
+.btn--dark { --btn-bg: var(--ink); --btn-fg: var(--paper); }
+.btn--dark:hover { --btn-bg: var(--accent-1); --btn-border: var(--accent-1); }
+
+.btn--accent { --btn-bg: var(--paper); --btn-fg: var(--ink); --btn-border: var(--paper); }
+.header--solid .btn--accent { --btn-bg: var(--ink); --btn-fg: var(--paper); --btn-border: var(--ink); }
+.btn--accent:hover,
+.header--solid .btn--accent:hover { --btn-bg: var(--accent-1); --btn-fg: #fff; --btn-border: var(--accent-1); }
+
+.btn--small { min-height: 44px; padding: 0 1.15rem; font-size: 0.875rem; }
+.btn--large { min-height: 60px; padding: 0 2.25rem; font-size: 1rem; }
+.btn--block { width: 100%; }
+
+.round-btn {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: 1px solid var(--line-strong);
+  transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease), border-color var(--dur) var(--ease);
+}
+.round-btn:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); }

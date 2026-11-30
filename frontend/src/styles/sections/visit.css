@@ -1,0 +1,60 @@
+.visit__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(320px, 0.9fr);
+  gap: clamp(3rem, 7vw, 7rem);
+  align-items: start;
+}
+.visit__text .section-title { margin-bottom: var(--space-6); }
+.visit__text .lead { color: var(--muted); }
+.visit__contacts { display: grid; gap: var(--space-3); margin-block: var(--space-6); }
+.visit__contacts li { display: flex; align-items: center; gap: var(--space-3); }
+.visit__contacts .icon { color: var(--accent-text); flex-shrink: 0; }
+
+.hours-card {
+  padding: clamp(1.75rem, 3vw, 2.5rem);
+  border-radius: var(--radius-lg);
+  background: var(--ink);
+  color: var(--paper);
+  box-shadow: var(--shadow-lift);
+}
+.hours-card__head { display: flex; justify-content: space-between; align-items: center; gap: var(--space-3); margin-bottom: var(--space-4); }
+.hours-card__title { font-size: 1.75rem; }
+.hours-card__badge {
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--line-light);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent-text-dark);
+}
+.hours-card__status { margin-bottom: var(--space-5); color: rgba(244, 239, 230, 0.85); }
+.hours-card__table { width: 100%; margin-bottom: var(--space-6); font-size: var(--fs-small); }
+.hours-card__table th, .hours-card__table td { padding: 0.7rem 0; border-bottom: 1px solid var(--line-light); font-weight: 400; }
+.hours-card__table th { text-align: left; color: rgba(244, 239, 230, 0.75); }
+.hours-card__table td { text-align: right; font-variant-numeric: tabular-nums; }
+.hours-card__table tr.is-today th, .hours-card__table tr.is-today td { color: var(--paper); font-weight: 600; }
+.hours-card__table tr.is-today th::before {
+  content: '';
+  display: inline-block;
+  width: 6px; height: 6px;
+  margin-right: 10px;
+  border-radius: 50%;
+  background: var(--accent-1);
+  vertical-align: middle;
+}
+
+.visit__media {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: var(--space-5);
+  margin-top: var(--space-8);
+}
+.visit__photo { aspect-ratio: 4 / 3; height: 100%; }
+.visit__map { border-radius: var(--radius); overflow: hidden; min-height: 320px; background: var(--paper-2); }
+.visit__map iframe { width: 100%; height: 100%; min-height: 320px; border: 0; }
+
+@media (max-width: 899px) {
+  .visit__grid, .visit__media { grid-template-columns: 1fr; }
+}

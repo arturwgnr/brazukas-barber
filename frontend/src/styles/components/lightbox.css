@@ -1,0 +1,31 @@
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 150;
+  display: grid;
+  place-items: center;
+  padding: clamp(1rem, 5vw, 4rem);
+  background: rgba(14, 14, 14, 0.94);
+  animation: lightbox-in var(--dur) var(--ease);
+}
+@keyframes lightbox-in { from { opacity: 0; } }
+.lightbox__figure { display: grid; gap: var(--space-3); justify-items: center; max-height: 100%; }
+.lightbox__frame { overflow: hidden; border-radius: var(--radius); }
+.lightbox__figure img { display: block; max-height: 82vh; max-width: 100%; width: auto; transform: scale(var(--scale, 1)); }
+.lightbox__count { color: var(--muted-light); font-size: var(--fs-small); }
+.lightbox__close,
+.lightbox__nav {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  color: var(--paper);
+  border: 1px solid var(--line-light);
+  transition: background-color var(--dur) var(--ease);
+}
+.lightbox__close:hover, .lightbox__nav:hover { background: rgba(244, 239, 230, 0.12); }
+.lightbox__close { top: 20px; right: 20px; }
+.lightbox__nav--prev { left: 20px; top: 50%; translate: 0 -50%; }
+.lightbox__nav--next { right: 20px; top: 50%; translate: 0 -50%; }

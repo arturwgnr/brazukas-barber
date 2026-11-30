@@ -1,0 +1,167 @@
+{
+  "meta": { "lang": "en", "locale": "en-IE" },
+  "nav": {
+    "services": "Services",
+    "experience": "Experience",
+    "team": "Team",
+    "gallery": "Gallery",
+    "reviews": "Reviews",
+    "visit": "Visit",
+    "book": "Book now",
+    "menu": "Menu",
+    "close": "Close",
+    "directions": "Directions",
+    "skip": "Skip to content",
+    "langLabel": "Language",
+    "captions": {
+      "services": "Prices & signature combos",
+      "experience": "Pool, the match & the vibe",
+      "team": "Meet the five barbers",
+      "gallery": "Fresh from the chair",
+      "reviews": "5.0 from 611 clients",
+      "visit": "Hours & directions"
+    }
+  },
+  "hero": {
+    "eyebrow": "#1 rated barbershop in Co. Cork, 2026",
+    "titleA": "Sharp cuts.",
+    "titleB": "Brazilian",
+    "titleAccent": "soul.",
+    "sub": "Cork's top-rated barbershop. Precision scissor and clipper work, hot towel shaves and a welcome that feels like home.",
+    "ctaPrimary": "Book on Booksy",
+    "ctaSecondary": "See services",
+    "cardLabel": "Emmett Place, Cork",
+    "live": "Live",
+    "cardTitle": "Brazuka's Barbershop",
+    "cardNote": "Pool table & 75\" TV while you wait",
+    "badgeBooksy": "611 reviews on Booksy",
+    "badgeGoogle": "133 reviews on Google",
+    "badgeRank": "Top rated in Cork 2026"
+  },
+  "status": {
+    "openUntil": "Open now · until {time}",
+    "closedOpens": "Closed · opens {day} at {time}",
+    "today": "today",
+    "tomorrow": "tomorrow"
+  },
+  "info": {
+    "directions": "Directions",
+    "reviews": "from 611 reviews"
+  },
+  "marquee": ["Haircuts", "Skin fades", "Scissor cuts", "Hot towel shaves", "Beard trims", "Kids cuts", "Line ups"],
+  "services": {
+    "eyebrow": "Menu & precision craft",
+    "title": "Services & prices",
+    "intro": "Every appointment starts with a proper consultation. We take the time to understand your hair, your style and your routine before anyone picks up the scissors.",
+    "tabs": { "all": "All", "hair": "Hair", "beard": "Beard", "combos": "Combos" },
+    "book": "Book",
+    "min": "min",
+    "combosTitle": "Signature combinations",
+    "badges": { "popular": "Most popular", "ritual": "The full ritual" },
+    "bookCombo": "Book this combo",
+    "items": {
+      "haircut": { "name": "Haircut", "desc": "Consultation, scissor and clipper work and a styled finish." },
+      "clipperCut": { "name": "Clipper Cut", "desc": "One guard all over. Clean, sharp and quick." },
+      "kidsCut": { "name": "Kids Cut (under 10)", "desc": "Patient, friendly cuts for the little ones." },
+      "lineUp": { "name": "Line Up", "desc": "Crisp edges to keep your cut fresh between visits." },
+      "beardTrim": { "name": "Clipper Beard Trim", "desc": "Shape, line and tidy for a defined beard." },
+      "hotTowel": { "name": "Hot Towel Shave", "desc": "Straight razor, hot towels and the full traditional ritual." },
+      "combo1": { "name": "Haircut + Beard", "desc": "Our most booked service. A full cut with a clipper beard trim, shaped to work together." },
+      "combo2": { "name": "Haircut + Hot Towel Shave", "desc": "The complete experience. A precision cut finished with a traditional straight-razor hot towel shave." }
+    }
+  },
+  "experience": {
+    "eyebrow": "The culture & atmosphere",
+    "title": "Greeted like a friend.",
+    "p1": "Brazuka's is a Brazilian barbershop in the heart of Cork city. Walk in and you're welcomed like family: a good chat and a proper consultation before any blade touches your hair.",
+    "p2": "Waiting is part of the fun. Rack up a game of pool or catch the match on our 75\" TV while your barber finishes the chair before you.",
+    "statTv": "75\"",
+    "statTvLabel": "TV for the match",
+    "statPool": "1",
+    "statPoolLabel": "Pool table, always on",
+    "amenitiesTitle": "Shop amenities",
+    "amenities": {
+      "card": "Card payments",
+      "wheelchair": "Wheelchair accessible",
+      "pets": "Pet friendly",
+      "wifi": "Free Wi-Fi",
+      "loyalty": "Loyalty programme"
+    },
+    "quote": "A good cut starts with a good conversation."
+  },
+  "team": {
+    "eyebrow": "Master craftsmen",
+    "title": "Five chairs. One family.",
+    "intro": "Skilled hands with years of Brazilian barbering behind them. Choose your preferred barber on Booksy or let us match you.",
+    "since": "Since {year}",
+    "years": "{years} years",
+    "barber": "Barber",
+    "bookWith": "Book with {name}",
+    "members": {
+      "caio": { "role": "Senior barber", "spec": "Men's cuts, fades, beard trims and kids cuts." },
+      "guilherme": { "role": "Fade & design specialist", "spec": "Fades, razor designs and beard care." },
+      "cristiano": { "role": "Precision barber", "spec": "Beard work, precision fades and scissor cuts." },
+      "vinicius": { "role": "Barber", "spec": "Fades, scissor cuts, beard work, kids cuts and eyebrows." },
+      "kaique": { "role": "Barber", "spec": "Beard work, precision fades and scissor cuts." }
+    }
+  },
+  "inside": {
+    "eyebrow": "Craft in action",
+    "title": "Inside Emmett Place",
+    "items": [
+      { "n": "01", "title": "The traditional hot towel", "text": "Hot towels, warm lather and a straight razor. A quiet ritual that resets your whole week.", "tag": "Beard ritual" },
+      { "n": "02", "title": "Precision consultation", "text": "No rushing. We look at your hair, your face shape and your routine, then agree the plan together.", "tag": "Every appointment" },
+      { "n": "03", "title": "Match day & the table", "text": "Football on the big screen, a game of pool and good company. The best waiting room in Cork.", "tag": "Shop culture" }
+    ]
+  },
+  "gallery": {
+    "eyebrow": "Fresh from the chair",
+    "title": "The work speaks.",
+    "follow": "Follow {handle} on Instagram",
+    "photo": "Photo",
+    "show": "Show photo {n}",
+    "open": "Open photo {n} full screen",
+    "openAll": "Open gallery ({n})",
+    "upNext": "Up next",
+    "allTitle": "All photos",
+    "close": "Close",
+    "prev": "Previous photo",
+    "next": "Next photo"
+  },
+  "reviews": {
+    "eyebrow": "What our regulars say",
+    "title": "Rated 5.0 by 611 clients",
+    "sub": "4.9 on Google · #1 in Cork on LocallyIrish.ie",
+    "prev": "Previous review",
+    "next": "Next review",
+    "readMore": "Read all reviews on Booksy"
+  },
+  "visit": {
+    "eyebrow": "Find us in Cork",
+    "title": "Drop in or book ahead.",
+    "text": "We're in the heart of Cork city at Emmett Place, a short walk from the Crawford Art Gallery and the Opera House. Booking is recommended, walk-ins welcome when a chair is free.",
+    "hoursTitle": "Opening hours",
+    "days": ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+    "monFri": "Monday to Friday",
+    "openDays": "Open 7 days",
+    "directions": "Get directions",
+    "book": "Book your slot on Booksy",
+    "mapTitle": "Map showing Brazuka's Barbershop at 4 Emmett Place, Cork"
+  },
+  "cta": {
+    "title": "Your chair is waiting.",
+    "sub": "Pick your barber, pick your time. Booking takes less than a minute.",
+    "button": "Book on Booksy"
+  },
+  "footer": {
+    "tagline": "Sharp cuts. Brazilian soul. Cork city centre.",
+    "explore": "Explore",
+    "hours": "Hours",
+    "contact": "Find us",
+    "rights": "© 2026 Brazuka's Barbershop. All rights reserved.",
+    "credit": "Website by"
+  },
+  "placeholder": {
+    "photo": "Photo coming soon"
+  }
+}

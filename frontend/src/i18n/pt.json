@@ -1,0 +1,167 @@
+{
+  "meta": { "lang": "pt-BR", "locale": "pt-BR" },
+  "nav": {
+    "services": "Serviços",
+    "experience": "Experiência",
+    "team": "Equipe",
+    "gallery": "Galeria",
+    "reviews": "Avaliações",
+    "visit": "Visite",
+    "book": "Agendar",
+    "menu": "Menu",
+    "close": "Fechar",
+    "directions": "Como chegar",
+    "skip": "Pular para o conteúdo",
+    "langLabel": "Idioma",
+    "captions": {
+      "services": "Preços & combos",
+      "experience": "Sinuca, jogo & o clima",
+      "team": "Conheça os cinco barbeiros",
+      "gallery": "Direto da cadeira",
+      "reviews": "5.0 de 611 clientes",
+      "visit": "Horários & como chegar"
+    }
+  },
+  "hero": {
+    "eyebrow": "Barbearia nº 1 em Co. Cork, 2026",
+    "titleA": "Corte afiado.",
+    "titleB": "Alma",
+    "titleAccent": "brasileira.",
+    "sub": "A barbearia mais bem avaliada de Cork. Tesoura e máquina com precisão, barba na toalha quente e um atendimento que faz você se sentir em casa.",
+    "ctaPrimary": "Agendar na Booksy",
+    "ctaSecondary": "Ver serviços",
+    "cardLabel": "Emmett Place, Cork",
+    "live": "Ao vivo",
+    "cardTitle": "Brazuka's Barbershop",
+    "cardNote": "Sinuca e TV de 75\" enquanto você espera",
+    "badgeBooksy": "611 avaliações na Booksy",
+    "badgeGoogle": "133 avaliações no Google",
+    "badgeRank": "Top de Cork em 2026"
+  },
+  "status": {
+    "openUntil": "Aberto agora · até {time}",
+    "closedOpens": "Fechado · abre {day} às {time}",
+    "today": "hoje",
+    "tomorrow": "amanhã"
+  },
+  "info": {
+    "directions": "Como chegar",
+    "reviews": "em 611 avaliações"
+  },
+  "marquee": ["Cortes", "Degradê", "Tesoura", "Toalha quente", "Barba", "Corte infantil", "Pezinho"],
+  "services": {
+    "eyebrow": "Menu & ofício",
+    "title": "Serviços & preços",
+    "intro": "Todo atendimento começa com uma boa conversa. A gente entende seu cabelo, seu estilo e sua rotina antes de pegar na tesoura.",
+    "tabs": { "all": "Todos", "hair": "Cabelo", "beard": "Barba", "combos": "Combos" },
+    "book": "Agendar",
+    "min": "min",
+    "combosTitle": "Combos da casa",
+    "badges": { "popular": "O mais pedido", "ritual": "O ritual completo" },
+    "bookCombo": "Agendar este combo",
+    "items": {
+      "haircut": { "name": "Corte", "desc": "Consulta, tesoura, máquina e finalização." },
+      "clipperCut": { "name": "Corte na Máquina", "desc": "Um pente só, por igual. Limpo, alinhado e rápido." },
+      "kidsCut": { "name": "Corte Infantil (até 10 anos)", "desc": "Com calma e carinho para os pequenos." },
+      "lineUp": { "name": "Pezinho", "desc": "Acabamento nítido para o corte durar mais." },
+      "beardTrim": { "name": "Barba na Máquina", "desc": "Desenho, contorno e acabamento para uma barba bem definida." },
+      "hotTowel": { "name": "Barba na Toalha Quente", "desc": "Navalha, toalhas quentes e o ritual tradicional completo." },
+      "combo1": { "name": "Corte + Barba", "desc": "O nosso mais agendado. Corte completo com barba na máquina, pensados para combinar." },
+      "combo2": { "name": "Corte + Toalha Quente", "desc": "A experiência completa. Corte de precisão finalizado com barba na navalha e toalha quente." }
+    }
+  },
+  "experience": {
+    "eyebrow": "Cultura & clima",
+    "title": "Recebido como amigo.",
+    "p1": "A Brazuka's é uma barbearia brasileira no coração de Cork. Você chega e é recebido como da família: um bom papo e uma consulta de verdade antes de qualquer lâmina encostar no seu cabelo.",
+    "p2": "Esperar faz parte da graça. Bate uma sinuca ou acompanha o jogo na nossa TV de 75\" enquanto o barbeiro termina a cadeira antes da sua.",
+    "statTv": "75\"",
+    "statTvLabel": "de TV para o jogo",
+    "statPool": "1",
+    "statPoolLabel": "mesa de sinuca, sempre liberada",
+    "amenitiesTitle": "Comodidades",
+    "amenities": {
+      "card": "Aceitamos cartão",
+      "wheelchair": "Acessível para cadeirantes",
+      "pets": "Pets são bem-vindos",
+      "wifi": "Wi-Fi grátis",
+      "loyalty": "Programa de fidelidade"
+    },
+    "quote": "Um bom corte começa com uma boa conversa."
+  },
+  "team": {
+    "eyebrow": "Mestres do ofício",
+    "title": "Cinco cadeiras. Uma família.",
+    "intro": "Mãos experientes, com anos de barbearia brasileira na bagagem. Escolha seu barbeiro na Booksy ou deixe que a gente indique.",
+    "since": "Desde {year}",
+    "years": "{years} anos",
+    "barber": "Barbeiro",
+    "bookWith": "Agendar com {name}",
+    "members": {
+      "caio": { "role": "Barbeiro sênior", "spec": "Cortes masculinos, degradê, barba e corte infantil." },
+      "guilherme": { "role": "Especialista em degradê e desenho", "spec": "Degradê, desenhos na navalha e cuidados com a barba." },
+      "cristiano": { "role": "Barbeiro de precisão", "spec": "Barba, degradê de precisão e corte na tesoura." },
+      "vinicius": { "role": "Barbeiro", "spec": "Degradê, tesoura, barba, corte infantil e sobrancelha." },
+      "kaique": { "role": "Barbeiro", "spec": "Barba, degradê de precisão e corte na tesoura." }
+    }
+  },
+  "inside": {
+    "eyebrow": "Ofício em ação",
+    "title": "Por dentro da Emmett Place",
+    "items": [
+      { "n": "01", "title": "A toalha quente tradicional", "text": "Toalha quente, espuma morna e navalha. Um ritual de calma que renova a sua semana.", "tag": "Ritual da barba" },
+      { "n": "02", "title": "Consulta de precisão", "text": "Sem pressa. A gente olha seu cabelo, o formato do rosto e sua rotina, e define o plano junto com você.", "tag": "Em todo atendimento" },
+      { "n": "03", "title": "Dia de jogo & a sinuca", "text": "Futebol no telão, uma partida de sinuca e boa companhia. A melhor sala de espera de Cork.", "tag": "Cultura da casa" }
+    ]
+  },
+  "gallery": {
+    "eyebrow": "Direto da cadeira",
+    "title": "O trabalho fala.",
+    "follow": "Siga {handle} no Instagram",
+    "photo": "Foto",
+    "show": "Mostrar foto {n}",
+    "open": "Abrir foto {n} em tela cheia",
+    "openAll": "Ver galeria completa ({n})",
+    "upNext": "Próximas fotos",
+    "allTitle": "Todas as fotos",
+    "close": "Fechar",
+    "prev": "Foto anterior",
+    "next": "Próxima foto"
+  },
+  "reviews": {
+    "eyebrow": "O que nossos clientes dizem",
+    "title": "Nota 5.0 de 611 clientes",
+    "sub": "4.9 no Google · nº 1 em Cork no LocallyIrish.ie",
+    "prev": "Avaliação anterior",
+    "next": "Próxima avaliação",
+    "readMore": "Ver todas as avaliações na Booksy"
+  },
+  "visit": {
+    "eyebrow": "Onde estamos em Cork",
+    "title": "Passe aqui ou agende.",
+    "text": "Estamos no coração de Cork, na Emmett Place, a poucos passos da Crawford Art Gallery e da Opera House. Recomendamos agendar, mas se tiver cadeira livre, é só chegar.",
+    "hoursTitle": "Horário de funcionamento",
+    "days": ["Domingo", "Segunda", "Terça", "Quarta", "Quinta", "Sexta", "Sábado"],
+    "monFri": "Segunda a sexta",
+    "openDays": "Aberto 7 dias",
+    "directions": "Como chegar",
+    "book": "Agende seu horário na Booksy",
+    "mapTitle": "Mapa mostrando a Brazuka's Barbershop na 4 Emmett Place, Cork"
+  },
+  "cta": {
+    "title": "Sua cadeira está te esperando.",
+    "sub": "Escolha o barbeiro, escolha o horário. Agendar leva menos de um minuto.",
+    "button": "Agendar na Booksy"
+  },
+  "footer": {
+    "tagline": "Corte afiado. Alma brasileira. No centro de Cork.",
+    "explore": "Navegue",
+    "hours": "Horários",
+    "contact": "Onde estamos",
+    "rights": "© 2026 Brazuka's Barbershop. Todos os direitos reservados.",
+    "credit": "Site por"
+  },
+  "placeholder": {
+    "photo": "Foto em breve"
+  }
+}

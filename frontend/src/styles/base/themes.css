@@ -1,0 +1,20 @@
+/* Language themes. EN follows the logo (barber red/blue), PT goes green/yellow. */
+@property --accent-1 { syntax: '<color>'; inherits: true; initial-value: #B4232F; }
+@property --accent-2 { syntax: '<color>'; inherits: true; initial-value: #1E3E9E; }
+@property --accent-text { syntax: '<color>'; inherits: true; initial-value: #B4232F; }
+@property --accent-text-dark { syntax: '<color>'; inherits: true; initial-value: #E05A63; }
+
+:root {
+  transition:
+    --accent-1 var(--dur) var(--ease),
+    --accent-2 var(--dur) var(--ease),
+    --accent-text var(--dur) var(--ease),
+    --accent-text-dark var(--dur) var(--ease);
+}
+
+[data-theme='pt'] {
+  --accent-1: #0E8A43;
+  --accent-2: #E8B923;
+  --accent-text: #0E7A3B;      /* green for text on paper (yellow never as text on light) */
+  --accent-text-dark: #F2C230; /* yellow is fine as text on ink */
+}

@@ -1,0 +1,57 @@
+.inside__header { text-align: center; margin-bottom: var(--space-8); }
+.inside__header .eyebrow { justify-content: center; }
+.inside__header .section-title { margin-inline: auto; }
+
+.inside__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-5); align-items: stretch; }
+.inside-card {
+  --card-fade: 700ms var(--ease);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-height: 380px;
+  padding: var(--space-7) var(--space-6);
+  border-radius: var(--radius-lg);
+  background-color: var(--paper-2);
+  color: var(--ink);
+  box-shadow: 0 0 0 rgba(20, 20, 20, 0);
+  transition:
+    translate 700ms var(--ease),
+    box-shadow 700ms var(--ease),
+    background-color var(--card-fade),
+    color var(--card-fade);
+}
+/* Highlighted card (rotates automatically, see Inside.jsx) */
+.inside-card.is-active {
+  background-color: var(--ink);
+  color: var(--paper);
+  translate: 0 -24px;
+  box-shadow: 0 30px 60px -28px rgba(20, 20, 20, 0.55);
+}
+.inside-card__n {
+  font-family: var(--font-display);
+  font-size: 3.5rem;
+  line-height: 1;
+  color: var(--muted);
+  transition: color var(--card-fade);
+}
+.inside-card.is-active .inside-card__n { color: var(--accent-text-dark); }
+.inside-card__title { font-size: var(--fs-h3); margin-top: auto; }
+.inside-card__text { color: var(--muted); font-size: var(--fs-small); transition: color var(--card-fade); }
+.inside-card.is-active .inside-card__text { color: rgba(244, 239, 230, 0.7); }
+.inside-card__tag {
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--line);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  transition: color var(--card-fade), border-color var(--card-fade);
+}
+.inside-card.is-active .inside-card__tag { border-color: var(--line-light); color: rgba(244, 239, 230, 0.55); }
+
+@media (max-width: 899px) {
+  .inside__grid { grid-template-columns: 1fr; }
+  .inside-card { min-height: 0; }
+  .inside-card.is-active { translate: 0 -4px; }
+}

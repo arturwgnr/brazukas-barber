@@ -1,0 +1,44 @@
+.reviews { background: var(--paper-2); }
+.reviews__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: clamp(3rem, 7vw, 7rem);
+  align-items: center;
+}
+.reviews__big { font-family: var(--font-display); font-size: clamp(6rem, 14vw, 11rem); line-height: 0.85; }
+.reviews__stars { color: var(--accent-1); font-size: 1.5rem; letter-spacing: 4px; margin-block: var(--space-4); }
+.reviews__title { font-size: var(--fs-h3); margin-bottom: var(--space-2); }
+.reviews__sub { color: var(--muted); font-size: var(--fs-small); margin-bottom: var(--space-5); }
+.reviews__more { font-size: var(--fs-small); color: var(--accent-text); }
+
+.reviews__slider {
+  padding: clamp(2rem, 4vw, 3.5rem);
+  border-radius: var(--radius-lg);
+  background: var(--paper);
+  box-shadow: var(--shadow-soft);
+}
+.review { min-height: 230px; display: flex; flex-direction: column; animation: review-in var(--dur-reveal) var(--ease); }
+@keyframes review-in { from { opacity: 0; transform: translateX(16px); } }
+.review__mark { font-family: var(--font-display); font-size: 5rem; line-height: 0.6; color: var(--accent-1); height: 2.5rem; }
+.review__quote { font-family: var(--font-display); font-size: clamp(1.5rem, 2.6vw, 2.15rem); line-height: 1.25; flex: 1; }
+.review--placeholder .review__quote { color: var(--muted); font-style: italic; }
+.review__author { margin-top: var(--space-5); font-size: var(--fs-small); font-weight: 500; color: var(--ink-2); display: flex; align-items: center; gap: var(--space-3); }
+.review__stars { color: var(--accent-1); letter-spacing: 2px; font-size: 0.85rem; }
+
+.reviews__controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: var(--space-6);
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--line);
+}
+.reviews__dots { display: flex; gap: 6px; }
+.reviews__dot { width: 18px; height: 3px; border-radius: 3px; background: var(--line-strong); transition: width var(--dur) var(--ease), background-color var(--dur); }
+.reviews__dot.is-active { width: 36px; background: var(--ink); }
+.reviews__arrows { display: flex; gap: var(--space-2); }
+
+@media (max-width: 899px) {
+  .reviews__grid { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) { .review { animation: none; } }

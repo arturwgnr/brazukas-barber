@@ -1,0 +1,18 @@
+.info-strip { background: var(--paper); }
+.info-strip__inner {
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-4) var(--space-6);
+  padding-block: var(--space-5) var(--space-6);
+  font-size: var(--fs-small);
+}
+.info-strip__item { display: inline-flex; align-items: center; gap: 10px; color: var(--ink-2); }
+.info-strip__item .icon { color: var(--muted); }
+.info-strip__item .link { color: var(--accent-text); }
+.info-strip__stars { color: var(--accent-1); letter-spacing: 2px; }
+
+@media (max-width: 899px) {
+  .info-strip__inner { grid-template-columns: 1fr; justify-content: start; gap: var(--space-3); }
+}
